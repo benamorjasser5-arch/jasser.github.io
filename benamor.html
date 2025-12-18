@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jasser’s Friends Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 5px solid white;
+      animation: spin 10s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      margin-top: -50px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    p {
+      line-height: 1.7;
+      color: #444;
+      font-size: 18px;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 10px 15px;
+      padding: 12px 18px;
+      background: #6a11cb;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .links a:hover {
+      background: #2575fc;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      margin-top: 30px;
+      padding-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .hero img { width: 150px; height: 150px; }
+      .links a { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <img src="https://www.digitalmomblog.com/wp-content/uploads/2024/01/best-memes.jpeg" alt="Profile Photo">
+    <h1>Hey, I’m Jasser! 👋</h1>
+    <p>Welcome to my personal page — made just for you!</p>
+  </div>
+
+  <div class="container">
+    <h2>About Me</h2>
+    <p>
+      Hello! I’m Jasser. I love making fun things on the web, learning new tech, and hanging out with friends.
+      This page shows a bit of who I am and lets you connect with me easily 💬.
+    </p>
+
+    <h2>Connect With Me</h2>
+    <div class="links">
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="mailto:jasser@example.com">Email Me</a>
+    </div>
+  </div>
+
+  <footer>
+    Made with ❤️ and HTML ✨
+  </footer>
+</body>
+</html>

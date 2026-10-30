@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTML5 Quest – Front-End Web</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#12163a;--panel:#1c2154;--ink:#f3f4ff;--mute:#a9aee0;--line:#3a4090;--coin:#ffd23f;--ok:#3ddc84;--bad:#ff4f7b;--cy:#4fd1ff;--code:#0b0e28;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef0ff;--panel:#fff;--ink:#12163a;--mute:#4a5090;--line:#9aa0e0;--code:#12163a;--coin:#c98f00}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;line-height:1.5;font-weight:400}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 60px}
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--line);padding:10px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.hud .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding-bottom:0}
+.hud .px{font-size:11px}
+.bar{flex:1;min-width:140px;height:16px;border:3px solid var(--line);background:var(--code)}
+.bar i{display:block;height:100%;background:var(--coin);width:0;transition:width .4s}
+.hearts{font-size:20px;letter-spacing:2px}
+.hero{padding:34px 0 10px}
+.hero h1{font-size:clamp(22px,5vw,38px);margin:0 0 14px;color:var(--coin);text-shadow:4px 4px 0 var(--line)}
+.hero p{max-width:60ch;margin:0;color:var(--mute)}
+.world{margin:28px 0 0}
+.world h2{font-size:13px;margin:0 0 4px;color:var(--cy)}
+.world small{color:var(--mute)}
+.nodes{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.node{font-family:"Press Start 2P",monospace;font-size:13px;width:64px;height:64px;border:4px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--line);display:grid;place-items:center}
+.node:disabled{opacity:.35;cursor:not-allowed}
+.node.cur{border-color:var(--coin);animation:blink 1s steps(2) infinite}
+.node.done{background:var(--ok);color:#06210f;border-color:#1c8f53}
+@keyframes blink{50%{box-shadow:4px 4px 0 var(--coin)}}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.stage{margin-top:30px;border:4px solid var(--line);background:var(--panel);padding:22px;box-shadow:6px 6px 0 var(--line)}
+.stage h3{font-size:14px;margin:0 0 14px;color:var(--coin)}
+.stage ul{padding-left:20px;margin:8px 0}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+code{background:var(--code);color:#9df7c3;padding:1px 6px}
+pre{background:var(--code);color:#9df7c3;padding:12px;overflow-x:auto;border-left:4px solid var(--ok);margin:12px 0}
+.btn{font-family:"Press Start 2P",monospace;font-size:12px;background:var(--coin);color:#2a2000;border:0;padding:14px 18px;cursor:pointer;box-shadow:4px 4px 0 #8a6b00;margin-top:14px}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6b00}
+.q{font-weight:800;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:3px solid var(--line);padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--cy)}
+.opt.ok{border-color:var(--ok);background:rgba(61,220,132,.2)}
+.opt.bad{border-color:var(--bad);background:rgba(255,79,123,.2);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{margin-top:12px;padding:12px;border-left:5px solid var(--cy);background:var(--bg)}
+.pop{position:fixed;left:50%;top:90px;transform:translateX(-50%);font-family:"Press Start 2P",monospace;font-size:16px;color:var(--coin);text-shadow:3px 3px 0 #000;pointer-events:none;animation:up 1s forwards;z-index:9}
+@keyframes up{to{opacity:0;top:50px}}
+.cheat{margin-top:40px}
+.cheat h2{font-size:14px;color:var(--cy)}
+.cheat details{border:3px solid var(--line);background:var(--panel);margin:10px 0;padding:10px 14px}
+.cheat summary{cursor:pointer;font-weight:800}
+.reset{background:none;border:2px solid var(--line);color:var(--mute);font:inherit;padding:6px 10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hud"><div class="wrap">
+  <span class="px">Niveau <b id="lv">1</b></span>
+  <span class="px"><span id="xp">0</span> XP</span>
+  <div class="bar" role="progressbar" aria-label="Progression" id="bar"><i id="fill"></i></div>
+  <span class="hearts" id="hearts" aria-label="Vies"></span>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>HTML5 Quest</h1>
+    <p>Le cours Front-End Web du Dr. Raoudha Souabni (ISTIC), transformé en jeu. Traverse 3 mondes, lis chaque fiche, réponds au défi et gagne de l’XP. Trois cœurs : une mauvaise réponse en coûte un.</p>
+  </div>
+  <div id="map"></div>
+  <section class="stage" id="stage" aria-live="polite" hidden></section>
+  <section class="cheat">
+    <h2>Grimoire : toutes les fiches</h2>
+    <div id="grim"></div>
+    <button class="reset" id="reset">Recommencer la partie</button>
+  </section>
+</div>
+
+<script>
+const W=["Monde 1 : Présentation générale","Monde 2 : Le langage HTML5","Monde 3 : HTML5 et multimédia"];
+const S=[
+{w:0,t:"Client et serveur",l:`<ul><li>Le navigateur (client web) envoie une requête désignée par une <b>URL</b>.</li><li>Le serveur web renvoie la ressource demandée.</li><li>Le navigateur interprète le flot de données et l’affiche.</li></ul>`,q:"Qui interprète les données reçues et les affiche ?",o:["Le navigateur","Le serveur web","Le dossier de ressources"],a:0,e:"Le serveur renvoie un flot typé de données ; c’est le navigateur qui l’interprète."},
+{w:0,t:"Langage à balises",l:`<ul><li>Fichier texte d’extension <code>.htm</code> ou <code>.html</code>.</li><li>Début : <code>&lt;commande&gt;</code>, fin : <code>&lt;/commande&gt;</code>, auto-fermante : <code>&lt;commande/&gt;</code>.</li><li>Toute balise ouverte doit être fermée.</li><li>Les retours chariot et espaces multiples ne sont pas pris en compte.</li></ul><pre>&lt;!-- Ceci est un commentaire --&gt;</pre>`,q:"Quelle syntaxe écrit un commentaire HTML ?",o:["// commentaire","<!-- commentaire -->","/* commentaire */"],a:1,e:"Un commentaire HTML s’écrit entre <!-- et -->."},
+{w:0,t:"Squelette d’un document",l:`<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Titre&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt; ... &lt;/body&gt;
+&lt;/html&gt;</pre><ul><li><code>DOCTYPE</code> n’est pas une balise ; elle précède <code>&lt;html&gt;</code>.</li><li><code>head</code> : titre, encodage, métadonnées.</li><li><code>body</code> : la partie visible de la page.</li></ul>`,q:"Quelle balise contient ce qui est affiché à l’écran ?",o:["<head>","<title>","<body>"],a:2,e:"Tout le contenu de <body> est affiché par le navigateur."},
+{w:1,t:"Titres, paragraphes, listes",l:`<ul><li>6 niveaux de titre : <code>h1</code> à <code>h6</code>.</li><li><code>&lt;p&gt;</code> : paragraphe ; <code>&lt;br/&gt;</code> : saut de ligne.</li><li><code>ul</code> liste simple, <code>ol</code> liste numérotée, chaque item dans <code>li</code>.</li><li><code>dl</code> liste de définitions : <code>dt</code> (terme) et <code>dd</code> (définition).</li></ul>`,q:"Quelle balise crée une liste numérotée ?",o:["<ul>","<ol>","<dl>"],a:1,e:"<ol> numérote ses items ; <ul> met des puces."},
+{w:1,t:"Tableaux",l:`<ul><li><code>table</code> avec <code>caption</code>, <code>thead</code>, <code>tbody</code>, <code>tfoot</code>.</li><li><code>tr</code> : une ligne ; <code>td</code> : cellule normale ; <code>th</code> : cellule titre (en gras).</li><li><code>rowspan</code> et <code>colspan</code> fusionnent des cellules.</li></ul>`,q:"Quel attribut fusionne deux cellules sur une même ligne ?",o:["rowspan","colspan","merge"],a:1,e:"colspan étend une cellule sur plusieurs colonnes ; rowspan sur plusieurs lignes."},
+{w:1,t:"Images, liens, signets",l:`<pre>&lt;img src="debian.png" alt="le logo Debian"/&gt;
+&lt;a href="page.html"&gt;Texte affiché&lt;/a&gt;
+&lt;p id="haut"&gt;...&lt;/p&gt;
+&lt;a href="#haut"&gt;Aller en haut&lt;/a&gt;</pre><ul><li><code>img</code> : <code>src</code> et <code>alt</code> obligatoires ; <code>width</code>/<code>height</code> accélèrent le chargement.</li><li>Un signet = un <code>id</code> cible + un lien <code>#id</code> (ou <code>page.html#id</code> sur une autre page).</li></ul>`,q:"Quel lien pointe vers l’élément id=\"haut\" de la même page ?",o:['<a href="haut">','<a href="#haut">','<a id="#haut">'],a:1,e:"Le # suivi de l’id désigne l’ancre dans la page."},
+{w:1,t:"Éléments structurants",l:`<ul><li><code>header</code> : l’en-tête du site.</li><li><code>nav</code> : le menu principal de navigation.</li><li><code>section</code> : regroupe des éléments d’une même thématique.</li><li><code>article</code> : un article indépendant.</li><li><code>aside</code> : informations complémentaires.</li><li><code>footer</code> : le pied de page.</li></ul>Ils ne font pas la mise en page : ils donnent du sens aux moteurs de recherche.`,q:"Quelle balise contient le menu principal ?",o:["<aside>","<nav>","<section>"],a:1,e:"<nav> est réservé au menu de navigation."},
+{w:1,t:"Formulaires",l:`<pre>&lt;form method="post" action="destination.html"&gt;
+  ...
+&lt;/form&gt;</pre><ul><li><code>method="get"</code> : données envoyées dans l’adresse de la page.</li><li><code>method="post"</code> : données dans le corps de la requête HTTP.</li><li><code>action</code> : la page ou le script qui traite le formulaire.</li><li>Attributs communs : <code>id</code> (unique), <code>name</code> (obligatoire pour transmettre), <code>value</code>, <code>disabled</code>, <code>autofocus</code>.</li></ul>`,q:"Avec method=\"post\", où transitent les données ?",o:["Dans la barre d’adresse","Dans le corps de la requête HTTP","Elles ne sont pas envoyées"],a:1,e:"POST n’affiche pas les données dans l’URL, contrairement à GET."},
+{w:1,t:"Champs, options, boutons",l:`<ul><li><code>input type</code> : <code>text</code>, <code>password</code>, <code>tel</code>, <code>email</code>, <code>date</code>, <code>number</code>, <code>color</code>, <code>file</code>, <code>range</code>.</li><li><code>textarea</code> : multi-ligne (<code>rows</code>, <code>cols</code>).</li><li>Attributs : <code>placeholder</code>, <code>required</code>, <code>readonly</code>, <code>maxlength</code>.</li><li><code>radio</code> : un seul choix ; <code>checkbox</code> : zéro ou plusieurs ; <code>select</code> + <code>option</code> : liste déroulante.</li><li>Boutons : <code>submit</code>, <code>reset</code>, <code>button</code>. Légende : <code>label for="id"</code>.</li></ul>`,q:"Quel élément laisse choisir un seul choix parmi plusieurs ?",o:['<input type="checkbox">','<input type="radio">','<input type="range">'],a:1,e:"Les boutons radio d’un même name n’autorisent qu’une seule sélection."},
+{w:2,t:"Figures et légendes",l:`<pre>&lt;figure&gt;
+  &lt;img src="pokemons.jpg" alt="Logo"/&gt;
+  &lt;figcaption&gt;My Pokemons&lt;/figcaption&gt;
+&lt;/figure&gt;</pre><ul><li><code>figure</code> est un conteneur HTML5 pour images, tableaux, etc.</li><li><code>figcaption</code> contient la légende.</li></ul>`,q:"Quelle balise ajoute une légende à une figure ?",o:["<label>","<caption>","<figcaption>"],a:2,e:"<figcaption> est la légende de <figure> ; <caption> est pour les tableaux."},
+{w:2,t:"Cartes cliquables",l:`<pre>&lt;img src="plan.jpg" alt="My home" usemap="#homemap"&gt;
+&lt;map name="homemap"&gt;
+  &lt;area shape="rect" coords="90,0,120,120" href="Entree.html"&gt;
+  &lt;area shape="circle" coords="200,200,70" href="Sejour.html"&gt;
+&lt;/map&gt;</pre><ul><li>Une carte contient plusieurs zones (hotspots) menant à des ressources différentes.</li><li><code>shape</code> : rect, circle, poly, default.</li><li>rect : <code>x1,y1,x2,y2</code> · circle : <code>x,y,rayon</code> · poly : <code>x1,y1,...,xn,yn</code>.</li></ul>`,q:"Comment relier l’image à sa carte ?",o:['usemap="#nomCarte" sur <img>','href="#nomCarte" sur <map>','shape="nomCarte" sur <area>'],a:0,e:"usemap reçoit # + la valeur de l’attribut name de <map>."},
+{w:2,t:"Audio",l:`<pre>&lt;audio controls loop&gt;
+  &lt;source src="horse.ogg" type="audio/ogg"&gt;
+  &lt;source src="horse.mp3" type="audio/mp3"&gt;
+  Votre navigateur ne supporte pas cet audio
+&lt;/audio&gt;</pre><ul><li>Plusieurs <code>source</code> : le navigateur prend le premier format reconnu.</li><li><code>controls</code> (lecture, pause, barre), <code>loop</code>, <code>autoplay</code>, <code>preload</code> (auto, metadata, none).</li><li>Le texte entre les balises s’affiche si l’audio n’est pas supporté.</li></ul>`,q:"Quel attribut joue l’audio en boucle ?",o:["repeat","loop","autoplay"],a:1,e:"loop relance l’audio ; autoplay le lance dès le chargement."},
+{w:2,t:"Vidéo (boss final)",l:`<pre>&lt;video controls width="50%" height="40%" poster="film.jpg" autoplay&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;source src="movie.ogg" type="video/ogg"&gt;
+  Your browser does not support the video tag.
+&lt;/video&gt;</pre><ul><li><code>video</code> a les mêmes attributs que <code>audio</code>, plus <code>height</code> et <code>poster</code>.</li><li><code>poster</code> : image affichée tant que la vidéo n’est pas lancée.</li></ul>`,q:"Quel attribut affiche une image avant le lancement de la vidéo ?",o:["poster","preload","src"],a:0,e:"Sans poster, le navigateur prend la première image de la vidéo."}
+];
+const KEY="html5quest";let st={done:[],xp:0,hearts:3};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const MAXXP=S.length*100;
+function hud(){$("xp").textContent=st.xp;$("lv").textContent=1+Math.floor(st.xp/300);
+$("fill").style.width=Math.min(100,st.done.length/S.length*100)+"%";$("bar").setAttribute("aria-valuenow",st.done.length);
+$("hearts").textContent="❤".repeat(st.hearts)+"♡".repeat(3-st.hearts)}
+function map(){let h="";W.forEach((n,wi)=>{h+=`<div class="world"><h2>${n}</h2><div class="nodes">`;
+S.forEach((s,i)=>{if(s.w!==wi)return;const d=st.done.includes(i),cur=i===st.done.length,lock=i>st.done.length;
+h+=`<button class="node ${d?"done":""} ${cur?"cur":""}" ${lock?"disabled":""} data-i="${i}" aria-label="Étape ${i+1} : ${s.t}">${d?"✓":i+1}</button>`});
+h+=`</div></div>`});$("map").innerHTML=h;
+$("map").querySelectorAll(".node").forEach(b=>b.onclick=()=>open(+b.dataset.i))}
+function grim(){$("grim").innerHTML=S.map((s,i)=>st.done.includes(i)?`<details><summary>${s.t}</summary>${s.l}</details>`:`<details><summary>🔒 Étape ${i+1} (à débloquer)</summary></details>`).join("")}
+function pop(t){const p=document.createElement("div");p.className="pop";p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}
+function open(i){const s=S[i],el=$("stage");el.hidden=false;
+el.innerHTML=`<h3>Étape ${i+1} · ${s.t}</h3>${s.l}<button class="btn" id="go">Lancer le défi</button>`;
+el.scrollIntoView({behavior:"smooth",block:"start"});
+$("go").onclick=()=>quiz(i,false)}
+function quiz(i,missed){const s=S[i],el=$("stage");
+const idx=s.o.map((_,k)=>k).sort(()=>Math.random()-.5);
+el.innerHTML=`<h3>Défi de l’étape ${i+1}</h3><p class="q"></p><div id="opts"></div><div id="res"></div>`;
+el.querySelector(".q").textContent=s.q;
+idx.forEach(k=>{const b=document.createElement("button");b.className="opt";b.textContent=s.o[k];
+b.onclick=()=>{
+ if(k===s.a){b.classList.add("ok");lock();const g=missed?40:100;st.xp+=g;if(!st.done.includes(i))st.done.push(i);st.hearts=Math.max(st.hearts,1);save();pop("+"+g+" XP");hud();map();grim();
+  const last=st.done.length===S.length;
+  $("res").innerHTML=`<div class="fb"><b>Bravo !</b> ${esc(s.e)}</div><button class="btn" id="nx">${last?"Voir mon score":"Étape suivante"}</button>`;
+  $("nx").onclick=()=>last?win():open(i+1);
+ }else{b.classList.add("bad");b.disabled=true;missed=true;st.hearts--;pop("-1 ❤");hud();save();
+  if(st.hearts<=0){lock();st.hearts=3;save();hud();$("res").innerHTML=`<div class="fb"><b>Game over.</b> Tes cœurs sont revenus : relis la fiche et retente.</div><button class="btn" id="rt">Relire la fiche</button>`;$("rt").onclick=()=>open(i)}
+  else $("res").innerHTML=`<div class="fb">Raté. Essaie encore, il te reste ${st.hearts} cœur(s).</div>`}};
+$("opts").appendChild(b)});
+function lock(){document.querySelectorAll(".opt").forEach(x=>x.disabled=true)}}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function win(){const r=st.xp>=1100?"Maître du HTML":st.xp>=800?"Développeur confirmé":"Apprenti web";
+$("stage").innerHTML=`<h3>Quête terminée !</h3><p>Tu as terminé les 3 mondes avec <b>${st.xp} XP</b> sur ${MAXXP}.</p><p class="px" style="font-size:13px;color:var(--coin)">Rang : ${r}</p><p>Retrouve toutes les fiches dans le grimoire ci-dessous.</p>`;
+$("stage").scrollIntoView({behavior:"smooth"})}
+$("reset").onclick=()=>{st={done:[],xp:0,hearts:3};save();$("stage").hidden=true;hud();map();grim();window.scrollTo({top:0,behavior:"smooth"})};
+hud();map();grim();
+</script>
+</body>
+</html>
